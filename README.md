@@ -1,64 +1,47 @@
-# AI Software Factory Product Kernel v0.2
+# AI Software Factory
 
-这是一个从个人脚手架升级到企业级产品化方向的基础内核。它的目标不是做演示，而是把需求、产品、架构、开发、测试、Review、发布等软件研发知识工作沉淀为可编排、可复用、可追溯、可度量、可持续优化的智能流水线。
+AI Software Factory 是一个开源的 AI 原生软件工程框架。
 
-## 核心定位
+项目目标是将软件研发过程中的需求分析、产品设计、架构设计、任务拆解、编码、测试、评审、发布和持续改进，抽象为可编排、可复用、可度量、可持续优化的智能流水线。
 
-AI Software Factory 不是 AI Coding 插件，而是企业软件研发模式升级的基础设施。
+## 项目定位
 
-它由五层组成：
+AI Software Factory 不是单点 AI Coding 插件，而是面向软件研发全过程的产品内核。
 
-1. 产品控制层：需求、项目、流程、审批、质量门禁、度量看板
-2. Agent 编排层：Requirement、Product、Architect、Task、Coding、Test、Review、Docs 等 Agent
-3. 工具集成层：Git、Issue、CI/CD、代码扫描、制品库、知识库、模型网关
-4. 研发资产层：PRD、设计、任务、测试、Review、发布说明、运行日志、决策记录
-5. 企业治理层：权限、审计、密钥、数据隔离、安全策略、合规要求
+它希望把软件研发中的知识、流程、标准、工具和交付物沉淀为工程资产，让 AI Agent 在清晰的流程、模板、质量门禁和人工确认点下参与软件生产。
+
+## 核心能力
+
+1. 控制平面：需求、流程、审批、质量门禁、度量看板。
+2. Agent 编排：Requirement、Product、Architect、Task、Coding、Test、Review、Docs 等 Agent。
+3. 工具集成：Git、Issue、CI/CD、代码扫描、制品库、知识库、模型网关。
+4. 研发资产：PRD、设计、任务、测试、Review、发布说明、运行日志、决策记录。
+5. 开源治理：权限、审计、安全策略、贡献规范、版本路线图。
 
 ## 快速开始
 
 ```bash
 python scripts/asfctl.py init
-python scripts/asfctl.py new R-0002 "用户登录支持手机号验证码"
+python scripts/asfctl.py new R-0002 "Add phone verification code login"
 python scripts/asfctl.py gate R-0002 --level L2
 python scripts/asfctl.py status R-0002
 ```
 
-## 建议的产品化路径
+## 路线图
 
-v0.1：文件化脚手架，已完成
+- v0.1 Starter：基础脚手架、Prompt 模板、研发交付物模板。
+- v0.2 Product Kernel：Manifest、工作流状态机、质量门禁、Agent 协议。
+- v0.3 GitHub Workflow：打通 Issue 到 Pull Request 的闭环。
+- v0.4 Agent Runtime：支持标准 Agent 协议和可执行工作流。
+- v0.5 Web Console：需求看板、流水线状态、质量门禁和制品管理。
+- v1.0 Open Platform：面向团队和组织的开放式 AI 软件工厂平台。
 
-v0.2：产品内核，加入工作流状态、制品 Manifest、分级质量门禁、审计日志、追溯关系
+详情见 [ROADMAP.md](ROADMAP.md)。
 
-v0.3：接入真实代码仓库，完成需求到 MR 的闭环
+## 贡献
 
-v0.4：接入 GitLab/Jenkins/Sonar/制品库，形成工程质量闭环
+欢迎参与贡献。请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) 和 [SECURITY.md](SECURITY.md)。
 
-v0.5：增加 Web Console，支持任务看板、人工审批、流水线可视化
+## License
 
-v1.0：企业级多团队试点，支持 RBAC、审计、模型网关、知识资产沉淀、指标看板
-
-## 当前包的重点
-
-这个版本重点解决企业化的底座问题：
-
-- 每个需求都有独立 Manifest
-- 每个研发交付物都有固定模板和状态
-- 每次流水线执行都有 Run Log
-- 质量门禁从文档齐全升级为 L0-L5 分级体系
-- 人工审批点被显式记录
-- 所有交付物可追溯到需求、任务、代码和测试
-
-## 目录说明
-
-```text
-configs/          企业级流水线和质量门禁配置
-schemas/          研发资产、运行记录、审批记录的数据结构
-scripts/          asfctl 命令行工具
-prompts/          企业级 Agent 协议和质量审查 Prompt
-templates/        标准研发交付物模板
-docs/             产品化蓝图、架构、质量、治理、实施路径
-api/              平台化 API 草案
-infra/            本地和企业部署骨架
-artifacts/        需求和研发资产输出目录
-.asf/             运行状态、审计日志、流水线记录
-```
+Apache License 2.0. See [LICENSE](LICENSE).

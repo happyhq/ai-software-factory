@@ -1,0 +1,60 @@
+{
+  "levels": {
+    "L0": {
+      "name": "制品完整性",
+      "required_files": [
+        "01_requirement.md",
+        "02_prd.md",
+        "03_tech_design.md",
+        "04_tasks.md",
+        "05_test_plan.md",
+        "06_review.md",
+        "07_release_note.md"
+      ]
+    },
+    "L1": {
+      "name": "结构规范性",
+      "required_sections": [
+        "背景",
+        "目标",
+        "范围",
+        "非范围",
+        "验收标准",
+        "风险",
+        "待确认问题"
+      ]
+    },
+    "L2": {
+      "name": "追溯完整性",
+      "required_trace_terms": [
+        "R-",
+        "T-",
+        "TC-"
+      ]
+    },
+    "L3": {
+      "name": "工程验证",
+      "required_files": [
+        "ci_report.json"
+      ]
+    },
+    "L4": {
+      "name": "安全合规",
+      "required_files": [
+        "08_security_review.md"
+      ],
+      "block_keywords": [
+        "CRITICAL 未解决",
+        "HIGH 未解决",
+        "高危未解决"
+      ]
+    },
+    "L5": {
+      "name": "业务验收",
+      "required_files": [
+        "09_acceptance.md"
+      ],
+      "approval_required": true
+    }
+  }
+}
