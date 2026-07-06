@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ASF Requirement Manifest",
+  "type": "object",
+  "required": [
+    "requirement_id",
+    "title",
+    "status",
+    "current_stage",
+    "artifacts",
+    "approvals",
+    "quality_gates",
+    "runs"
+  ],
+  "properties": {
+    "requirement_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_progress",
+        "blocked",
+        "approved",
+        "released",
+        "archived"
+      ]
+    },
+    "current_stage": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "artifacts": {
+      "type": "array"
+    },
+    "approvals": {
+      "type": "array"
+    },
+    "quality_gates": {
+      "type": "array"
+    },
+    "runs": {
+      "type": "array"
+    }
+  }
+}

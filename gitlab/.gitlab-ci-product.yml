@@ -1,0 +1,11 @@
+stages:
+  - quality
+
+asf-quality-gate:
+  stage: quality
+  image: python:3.11
+  script:
+    - python scripts/asfctl.py gate ${ASF_REQUIREMENT_ID:-R-0002} --level L2
+  only:
+    - merge_requests
+    - main

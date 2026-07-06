@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: AI Software Factory API
+  version: 0.2.0
+paths:
+  /requirements:
+    post:
+      summary: Create requirement
+      responses:
+        '200':
+          description: Created
+    get:
+      summary: List requirements
+      responses:
+        '200':
+          description: OK
+  /requirements/{requirementId}:
+    get:
+      summary: Get requirement manifest
+      parameters:
+        - in: path
+          name: requirementId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /requirements/{requirementId}/gate:
+    post:
+      summary: Run quality gate
+      parameters:
+        - in: path
+          name: requirementId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Gate result
+  /requirements/{requirementId}/approve:
+    post:
+      summary: Submit human approval
+      parameters:
+        - in: path
+          name: requirementId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Approval recorded
+  /runs:
+    get:
+      summary: List workflow runs
+      responses:
+        '200':
+          description: OK

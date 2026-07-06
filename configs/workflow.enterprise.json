@@ -1,0 +1,77 @@
+{
+  "workflow_id": "asf.enterprise.default",
+  "version": "0.2",
+  "stages": [
+    {
+      "id": "requirement",
+      "name": "需求分析",
+      "agent": "RequirementAgent",
+      "output": "01_requirement.md",
+      "human_gate": true,
+      "quality_gate": "L1"
+    },
+    {
+      "id": "product",
+      "name": "产品设计",
+      "agent": "ProductAgent",
+      "output": "02_prd.md",
+      "human_gate": true,
+      "quality_gate": "L2"
+    },
+    {
+      "id": "architecture",
+      "name": "技术设计",
+      "agent": "ArchitectAgent",
+      "output": "03_tech_design.md",
+      "human_gate": true,
+      "quality_gate": "L2"
+    },
+    {
+      "id": "tasks",
+      "name": "任务拆解",
+      "agent": "TaskAgent",
+      "output": "04_tasks.md",
+      "human_gate": false,
+      "quality_gate": "L2"
+    },
+    {
+      "id": "coding",
+      "name": "代码实现",
+      "agent": "CodingAgent",
+      "output": "code.diff",
+      "human_gate": false,
+      "quality_gate": "L3"
+    },
+    {
+      "id": "testing",
+      "name": "测试验证",
+      "agent": "TestAgent",
+      "output": "05_test_plan.md",
+      "human_gate": false,
+      "quality_gate": "L3"
+    },
+    {
+      "id": "review",
+      "name": "代码审查",
+      "agent": "ReviewAgent",
+      "output": "06_review.md",
+      "human_gate": true,
+      "quality_gate": "L4"
+    },
+    {
+      "id": "release",
+      "name": "发布交付",
+      "agent": "DocsAgent",
+      "output": "07_release_note.md",
+      "human_gate": true,
+      "quality_gate": "L5"
+    }
+  ],
+  "global_policy": {
+    "auto_merge": false,
+    "auto_deploy_production": false,
+    "require_human_approval_for_prd": true,
+    "require_human_approval_for_architecture": true,
+    "require_human_approval_for_merge": true
+  }
+}

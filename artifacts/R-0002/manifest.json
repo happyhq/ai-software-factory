@@ -1,0 +1,63 @@
+{
+  "requirement_id": "R-0002",
+  "title": "用户登录支持手机号验证码",
+  "status": "draft",
+  "current_stage": "requirement",
+  "owner": "local",
+  "created_at": "2026-07-06T00:00:00Z",
+  "updated_at": "2026-07-06T00:00:00Z",
+  "artifacts": [
+    {
+      "type": "requirement",
+      "path": "01_requirement.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "prd",
+      "path": "02_prd.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "tech_design",
+      "path": "03_tech_design.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "tasks",
+      "path": "04_tasks.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "test_plan",
+      "path": "05_test_plan.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "review",
+      "path": "06_review.md",
+      "status": "draft",
+      "version": "0.1"
+    },
+    {
+      "type": "release_note",
+      "path": "07_release_note.md",
+      "status": "draft",
+      "version": "0.1"
+    }
+  ],
+  "approvals": [],
+  "quality_gates": [],
+  "runs": [],
+  "links": {
+    "issue": null,
+    "branch": null,
+    "merge_request": null,
+    "ci": null
+  },
+  "risks": []
+}

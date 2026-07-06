@@ -1,0 +1,24 @@
+name: ASF Product Quality Gate
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      requirement_id:
+        description: Requirement ID
+        required: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run ASF Gate
+        run: |
+          REQ_ID="${{ github.event.inputs.requirement_id }}"
+          if [ -z "$REQ_ID" ]; then
+            REQ_ID=$(ls artifacts | head -1)
+          fi
+          python scripts/asfctl.py gate "$REQ_ID" --level L2
